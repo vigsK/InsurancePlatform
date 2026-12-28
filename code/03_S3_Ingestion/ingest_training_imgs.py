@@ -1,3 +1,5 @@
+import dlt
+
 @dlt.table(
     name="smart_claims_dev.01_bronze.training_images",
     comment="Raw accident training image ingested from S3", 

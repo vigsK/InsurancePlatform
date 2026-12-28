@@ -1,3 +1,4 @@
+import dlt
 from pyspark.sql.functions import (
     col, to_date, date_format, trim, initcap,
     split, size, when, concat, lit, abs, to_timestamp, regexp_extract
@@ -114,6 +115,6 @@ def training_images():
         "quality": "silver"
     }
 )
-def training_images():
+def claim_images():
     df = dlt.readStream(f"{catalog}.{bronze_schema}.claim_images")
     return df.withColumn("image_name", regexp_extract(col("path"), r".*/(.*?.jpg)", 1))

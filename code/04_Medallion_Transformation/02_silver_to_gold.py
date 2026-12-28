@@ -1,3 +1,4 @@
+import dlt
 import geopy
 import pandas as pd
 from pyspark.sql.functions import col, lit, concat, pandas_udf, avg
@@ -78,6 +79,3 @@ def customer_claim_policy_telematics():
             .withColumn("lat_long", get_lat_long(col("address")))
             .join(telematics, on="chassis_no")
         )
-  
-
-

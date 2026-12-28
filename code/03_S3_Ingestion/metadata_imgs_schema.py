@@ -1,3 +1,5 @@
+import dlt
+
 @dlt.table(
     name="claim_images_meta",
     comment="Raw accident claim images metadata ingested from S3", 

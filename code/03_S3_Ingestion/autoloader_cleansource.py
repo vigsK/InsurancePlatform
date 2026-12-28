@@ -18,7 +18,7 @@ claim_images_df = (
     spark.readStream
     .format("cloudFiles")
     .option("cloudFiles.format", "binaryFile")
-    .option("cloudFiles.schemaLocation", f"'{metadata_path}/_schema")
+    .option("cloudFiles.schemaLocation", f"{metadata_path}/_schema")
     .options(**archive_configs)
     .load(source_path)
 )
